@@ -1,0 +1,20 @@
+XH3
+H 3 areas 5 global symbols
+S .__.ABS. Def000000
+S _P1 Ref000000
+S _P2 Ref000000
+A _CODE size 0 flags 0 addr 0
+A OSEG size 1 flags 0 addr 0
+S _LED_display_PARM_2 Def000000
+A CSEG size 11 flags 0 addr 0
+S _LED_display Def000000
+T 00 00 00
+R 00 00 00 01
+T 00 00 00
+R 00 00 00 01
+T 00 00 00
+R 00 00 00 02
+T 00 00 00 C0 01 C0 02 A9 82 AA 00 00 00 89
+R 00 00 00 02 F1 21 0A 00 01
+T 00 00 09 00 00 00 8A 00 00 00 D0 02 D0 01 22
+R 00 00 00 02 F1 23 03 00 01 F1 23 07 00 02

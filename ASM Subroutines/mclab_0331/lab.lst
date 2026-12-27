@@ -1,0 +1,30 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Intel 8051)               Page 1
+Hexadecimal [24-Bits]
+
+
+
+                                      1 ; 對應的組合語言函數
+                                      2 ; NON-REENTRANT
+                                      3     .globl _LED_display_PARM_2
+                                      4     .globl _LED_display
+                                      5 ;---------------------------------
+                                      6     ; 定義參數的存儲空間
+                                      7     .area OSEG
+      000000                          8 _LED_display_PARM_2:
+      000000                          9     .ds 1
+                                     10 ;---------------------------------
+                                     11     ; 定義代碼段
+                                     12     .area CSEG
+                                     13 ;---------------------------------
+                                     14 ; 非可重入子程序
+      000000                         15 _LED_display:
+                                     16     ; 0x01(r1) 0x02(r2)
+      000000 C0 01            [24]   17     push 0x01             ; REENTRANT
+      000002 C0 02            [24]   18     push 0x02             ; REENTRANT
+      000004 A9 82            [24]   19     mov r1, dpl          ; 將 DPL 中的值移動到 R1 寄存器
+      000006 AA 00            [24]   20     mov r2, _LED_display_PARM_2  ; 將 _LED_display_PARM_2 的值移動到 R2 寄存器
+      000008 89 00            [24]   21     mov _P1, r1          ; 將 R1 寄存器的值移動到 P1 端口
+      00000A 8A 00            [24]   22     mov _P2, r2          ; 將 R2 寄存器的值移動到 P2 端口
+      00000C D0 02            [24]   23     pop 0x02              ; REENTRANT
+      00000E D0 01            [24]   24     pop 0x01              ; REENTRANT
+      000010 22               [24]   25     ret                  ; 返回
